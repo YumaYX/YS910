@@ -1,12 +1,12 @@
 ---
 layout: post
-title: XFSのバックアップリストア
+title: "XFSのバックアップリストア"
 category: "バックアップリストア"
 ---
 
-xfsファイルシステムのサーバーバックアップ・リストアをする。
+XFS ファイルシステムのバックアップとリストアを行う。
 
-## バックアップ、リストアの概要
+## 手順概要
 
 1. NFSサーバーを構築
 1. オリジナルにて、NFSサーバーのマウント
@@ -19,13 +19,13 @@ xfsファイルシステムのサーバーバックアップ・リストアを�
 
 - 足りないパッケージはインターネット経由または、DVDからインストールする。
 
-## Env
+## 動作環境
 
 - **UEFI**
 - XFS File System
 - Rocky Linux(Blue Onyx)
 
-### Network
+### ネットワーク
 
 - 192.168.255.
   1. Host(Mac)
@@ -36,7 +36,7 @@ xfsファイルシステムのサーバーバックアップ・リストアを�
 
 - /dev/sda
 
-## NFS Server(2)
+## NFSサーバー（2）
 
 ```sh
 sudo yum -y update
@@ -49,7 +49,7 @@ sudo firewall-cmd --add-service=nfs --permanent
 sudo firewall-cmd --reload
 ```
 
-## Backup(3)
+## バックアップ（3）
 
 ```sh
 bkdir='/backup'
@@ -89,12 +89,12 @@ sync;xfsdump -l0 - /boot | gzip -c > "${bkdir}"/sda2.dump
 sync;xfsdump -l0 - / | gzip -c > "${bkdir}"/root.dump
 ```
 
-## Restore(N)
+## リストア（N）
 
 DVDからブートする。TroubleShooting -> Rescue。
 
 ```sh
-## Japanese keyboard setting
+## 日本語キーボード設定
 # localectl set-keymap jp106
 
 ip a
@@ -179,7 +179,7 @@ lvmdevices --adddev /dev/sda3
 y
 ```
 
-## Reference
+## 参考
 
 - [Linux システムバックアップリストア(xfs dump restore) - きまぐれほげほげひろば](https://chidipy.jpn.com/server/other/xfs_efi_backuprestore.html)
 - [linux マシンのブートディスクを HDD から SSD へ移植した #Linux - Qiita](https://qiita.com/ksota/items/a7efc598ec31c611a4d1)

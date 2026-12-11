@@ -1,18 +1,18 @@
 ---
 layout: post
-title: Podman+Act
+title: "Podman+Act"
 category: "コンテナ"
 ---
 
-## Podmanでactを動かす
+## 手順
 
-### モチベーション
+## できること
 
-- Podmanでactを動かす：Dockerを使用しない
+- Podmanで`act`を動かす（Dockerを使用しない）
 
-## Podman, actインストール
+## Podmanとactのインストール
 
-前提として、Dockerはインストールしていない状態
+前提として、Dockerはインストールしていない状態とする。
 
 ```sh
 # podman
@@ -21,7 +21,7 @@ dnf -y install podman
 cd && curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
 ```
 
-## Podmanサービス起動
+## Podmanサービスの起動
 
 actは、/var/run/docker.sockにapiを叩く。podmanをインストールすることで、`/run/podman/podman.sock`にエイリアスが張る。
 
@@ -39,18 +39,17 @@ podman system service -t 0 &
 # > -t: A value of 0 means no timeout, therefore the session does not expire.
 ```
 
-## act実行時のコマンド
+## actの実行
 
 `sudo /root/bin/act`
 
-一般ユーザーにて、Podmanのソケットを動作させようとした。しかし、手間（ステップ:dockerの変数変更、`loginctl enable-linger user`など打鍵）がかかるので、正攻法かもしれないが、シンプルでなくなるため、不採用とした。そのため、rootのhome(`/root/bin/act`)にactをインストールして、実行は、sudo経由のact実行(`sudo /root/bin/act`)がわかりやすく、手間もかからず、変な設定が残らず、act実行できる。
+一般ユーザーでPodmanソケットを使う方法もあるが、設定が増えるため本手順では採用しない。rootのホーム（`/root/bin/act`）に`act`をインストールし、`sudo /root/bin/act`で実行する。
 
-ポイントとしては、rootのhome(`/root/bin/act`)にactをインストールし、Dockerの実行権限などに従い、actをroot実行をする点である。
 
-## デーモン化
+## 補足
 
-再起動後も常に起動するようにするにもできるが、現在必要がないため、省略する。
+再起動後も常時起動するようにデーモン化することもできるが、本手順では省略する。
 
-## Reference
+## 参考
 
 [podman-system-service — Podman documentation](https://docs.podman.io/en/latest/markdown/podman-system-service.1.html)

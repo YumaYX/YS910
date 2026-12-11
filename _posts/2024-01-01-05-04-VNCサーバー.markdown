@@ -1,6 +1,6 @@
 ---
 layout: post
-title: VNCサーバー
+title: "VNCサーバー"
 category: "各種サーバー"
 ---
 
@@ -16,7 +16,7 @@ VNC(Virtual Network Computing)サーバーを構築する。リモートデス�
 - User: user
 - Password: password
 
-## Build a VNC Server
+## 構築手順
 
 ```sh
 dnf -y update
@@ -39,7 +39,7 @@ rm -rf ~/.vnc
 
 ## Macからの接続
 
-Finder -> 移動 -> サーバへ移動...(⌘+k)
+Finder -> 移動 -> サーバーへ移動...(⌘+k)
 
 ### 接続URI
 
@@ -47,7 +47,7 @@ Finder -> 移動 -> サーバへ移動...(⌘+k)
 vnc://user@192.168.11.123:5902
 ```
 
-## close
+## 終了
 
 ```sh
 vncserver -list | grep ^: | awk '{print $1}' | xargs -n1 vncserver -kill
@@ -55,7 +55,7 @@ vncserver -list | grep ^: | awk '{print $1}' | xargs -n1 vncserver -kill
 
 ## その他
 
-### 関連プロセスを強制終了（安全に落ちない場合）
+### 関連プロセスを強制終了する場合
 
 ```sh
 pkill Xtightvnc
@@ -68,7 +68,7 @@ pkill -u $USER
 pkill X
 ```
 
-## Environments
+## 動作環境
 
 ```
 [root@y ~]# cat /etc/redhat-release
@@ -86,4 +86,3 @@ Underlying X server release 12011000
 
 [root@y ~]#
 ```
-

@@ -1,12 +1,12 @@
 ---
 layout: post
-title: Relax-and-Recover
+title: "Relax-and-Recover"
 category: "バックアップリストア"
 ---
 
-Relax-and-Recoverを用いて、RedHat系Linuxサーバーのバックアップ・リストアをする。
+Relax-and-Recover を用いて、Red Hat 系 Linux サーバーのバックアップとリストアを行う。
 
-## 何ができるか？
+## できること
 
 - 構築したLinux環境のバックアップ、リストア
     - ディザスタリカバリー
@@ -22,7 +22,7 @@ Relax-and-Recoverを用いて、RedHat系Linuxサーバーのバックアップ�
     - 公開ディレクトリは/nfs
     - 192.168.100.0/24からのアクセスを許可
 
-## NFS Serverの構築:192.168.100.2
+## NFSサーバーの構築（192.168.100.2）
 
 NFSサーバーを構築する。
 
@@ -42,7 +42,7 @@ firewall-cmd --add-service=nfs --permanent
 firewall-cmd --reload
 ```
 
-## Relax-and-Recoverインストール:192.168.100.1
+## Relax-and-Recoverのインストール（192.168.100.1）
 
 ```sh
 dnf -y update
@@ -52,7 +52,7 @@ dnf -y install rear grub2-efi-x64-modules
 dnf -y install grub2-tools-extra
 ```
 
-### Relax-and-Recoverコンフィグ
+### 設定
 
 ```sh
 cp /etc/rear/local.conf /etc/rear/local.conf.bak
@@ -83,7 +83,7 @@ echo 'USING_UEFI_BOOTLOADER=1' >> /etc/rear/local.conf
 
 /media、/var/tmp、/var/crash、/kdumpは、バックアップ対象から外す。
 
-## バックアップ:192.168.100.1
+## バックアップ（192.168.100.1）
 
 ```sh
 rear -v mkbackup
@@ -113,7 +113,7 @@ reboot
 
 本稿の例の場所にバックアップファイルを出力していない場合は、BACKUP_URLと同じ場所にマウントしてからrear recoverコマンドを打鍵する必要がある。file:///backupの場合は、/backupにマウントする。推奨しないため、詳細の例は省略する。
 
-#### その他
+### 補足
 
 レスキューシステムのISOファイルが4GBを超える場合、ISOファイルは出力されるものの、リストア時のブートができない。そのため、レスキューシステムとバックアップファイルは別々のファイルで出力するのが現実的である(BACKUP_URLにiso://を指定しない)。
 
@@ -133,13 +133,13 @@ rear mkbackupは、rear mkrescue + rear mkbackuponlyの打鍵を意味する。�
 
 backup.tar.gzの出力を行う。backup.tar.gzには、/boot、/etc、/usr..などのファイルのバックアップが含まれる。
 
-##### 定期バックアップ
+### 定期バックアップ
 
 ```sh
 echo '0 4 * * * root rear mkbackup' >> /etc/crontab
 ```
 
-##### NFSを使わないローカルバックアップ
+### NFSを使わないローカルバックアップ
 
 注意として、リストア時`/backup`などのデバイスがリストアされないようにする必要がある。詳細（マウント関連が、バックアップ、リストア対象になるかどうか）は未検証。
 
@@ -171,7 +171,7 @@ GRUB_RESCUE=1
 EOF
 ```
 
-##### バックアップ時の一時領域変更方法
+### バックアップ時の一時領域変更
 
 実行時に以下のようにTMPDIRを指定する。/etc/rear/local.confに記載しても可能。
 
@@ -179,7 +179,7 @@ EOF
 TMPDIR="/tmp/myrear/dir" rear -v mkbackup
 ```
 
-#### エラー出力
+### エラー例
 
 ```
 ERROR: Cannot setup GRUB_RESCUE: Not enough disk space in /boot for Relax-and-Recover rescue system. Required:
@@ -191,7 +191,7 @@ ERROR: Cannot setup GRUB_RESCUE: Not enough disk space in /boot for Relax-and-Re
 GRUB_RESCUE=
 ```
 
-## 忘れずにいたいもの
+## 補足（運用方針）
 
 本稿記載の方法は、検討した上でのリカバリー手順・流れとしている。正攻法として、バックアップをNFSで別サーバーに隔離し、リストアも同じNFS経由としている。
 
@@ -201,7 +201,7 @@ GRUB_RESCUE=
 - その上でバックアップを別サーバーに移しネットワーク経由のリストア
 - バックアップファイルからの手動リストア
 
-## Environment
+## 動作環境
 
 ```
 [root@localhost ~]# cat /etc/redhat-release
@@ -215,6 +215,6 @@ Relax-and-Recover 2.6 / 2020-06-17
 [root@localhost ~]# 
 ```
 
-## Reference
+## 参考
 
 - [Relax-and-Recover](https://relax-and-recover.org/)

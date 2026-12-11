@@ -1,12 +1,12 @@
 ---
 layout: post
-title: Sambaサーバー
+title: "Sambaサーバー"
 category: "各種サーバー"
 ---
 
 Sambaサーバーを構築する。ネットワークを通して、ファイル共有をする。
 
-## 何ができるか？
+## できること
 
 - ノード間でファイル共有ができるようになる
 - Linuxを仮想環境で構築した場合、ホスト間でファイル共有ができるようになる
@@ -18,12 +18,12 @@ Sambaサーバーを構築する。ネットワークを通して、ファイル
 - Samba Server：192.168.11.123
     - ネットワーク：192.168.11.0/24
     - 共有ディレクトリ：/samba/share
-    - ユーザ：vagrant
-        - システムユーザおよび、ホームディレクトリが存在することを前提とする。
+    - ユーザー：vagrant
+        - システムユーザーおよび、ホームディレクトリが存在することを前提とする。
 
-## Build a Samba Server
+## 構築手順
 
-### Parameters
+### パラメーター
 
 ```sh
 user=vagrant
@@ -31,7 +31,7 @@ pass=vagrant
 share_dir=/samba/share
 ```
 
-### Install Packages and Setting
+### パッケージインストールと設定
 
 ```sh
 dnf -y update
@@ -87,7 +87,7 @@ systemctl enable  smb.service nmb.service
 systemctl restart smb.service nmb.service
 ```
 
-#### delete user
+#### ユーザー削除
 
 ユーザーを削除する場合
 
@@ -100,16 +100,16 @@ smbpasswd -x ${user}
 
 クライアントのインストールを実施し、その後、共有フォルダへアクセスする。
 
-#### Test by hand
+### 手動確認
 
 ```sh
 dnf -y install samba-client
 smbclient //192.168.11.123/share
 ```
 
-#### Test 2
+### マウント確認
 
-Linux上でマウントする際は、一般ユーザに権限を与える形(uid,gidを指定)する形をおすすめする。
+Linux上でマウントする際は、一般ユーザーに権限を与える形(uid,gidを指定)する形をおすすめする。
 
 ```sh
 dnf -y install cifs-utils
@@ -117,22 +117,22 @@ dnf -y install cifs-utils
 sudo mount -t cifs -o username=vagrant,password=vagrant,uid=1000,gid=1000 '//192.168.11.123/Share' /media ; echo $?
 ```
 
-##### マウントコマンド詳細
+#### マウントコマンド詳細
 
 ```sh
 # mount -t cifs [-o <options>] //<接続先>/<共有フォルダ名> <マウント先>
 ```
 
-- 接続先：IPアドレス、サーバ名
+- 接続先：IPアドレス、サーバー名
 - 共有フォルダ名：samba.confの中で、**<u>見出しの共有フォルダ名</u>**
 - マウント先：任意のディレクトリ
 - -o：オプション
 
-rootでマウントすると、一般ユーザで書き込めないため、uid,gidをオプションに付加する。ゲストユーザも状況は同じである。
+rootでマウントすると、一般ユーザーで書き込めないため、uid,gidをオプションに付加する。ゲストユーザーも状況は同じである。
 
-### SELinux関連
+## SELinux関連
 
-#### /homeをsamba共有する方法について
+### /home を Samba 共有する場合
 
 ホームディレクトリをSambaで共有する場合
 
@@ -143,7 +143,7 @@ valid users = %S, %D%w%S
 browseable = no
 ```
 
-#### SELinux設定変更
+### SELinux設定変更
 
 ホームディレクトリをSamba側へ共有する設定
 
@@ -162,9 +162,9 @@ systemctl restart smb.service nmb.service
 mount -t cifs -o username=vagrant,password=vagrant,uid=1000,gid=1000 '//192.168.11.123/vagrant' /media
 ```
 
-#### Shareディレクトリのラベルについて
+### 共有ディレクトリのラベルについて
 
-semanageまたは、restoreconを再度打鍵すると、ファイルのSELinuxセキュリティコンテキストラベルが変更される場合がある。以下にファイルサーバとして使用できる状態を示す。タイプが、samba_share_tになっていることが、Sambaへの共有を示す。
+semanageまたは、restoreconを再度打鍵すると、ファイルのSELinuxセキュリティコンテキストラベルが変更される場合がある。以下にファイルサーバーとして使用できる状態を示す。タイプが、samba_share_tになっていることが、Sambaへの共有を示す。
 
 ```
 [root@localhost ~]# ls -1RZ /samba
@@ -194,7 +194,7 @@ system_u:object_r:samba_share_t:s0 <dir/file name>
 
 ## Macからの接続
 
-- Finder -> 移動 -> サーバへ移動...(⌘+k)
+- Finder -> 移動 -> サーバーへ移動...(⌘+k)
 
 ### 接続URI
 
@@ -218,7 +218,7 @@ cifs://vagrant:vagrant@192.168.11.123/Share
 net use r: \\192.168.11.123\Share vagrant /user:vagrant
 ```
 
-## Environments
+## 動作環境
 
 ```
 [root@localhost ~]# cat /etc/redhat-release 

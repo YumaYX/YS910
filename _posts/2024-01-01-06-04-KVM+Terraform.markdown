@@ -1,19 +1,19 @@
 ---
 layout: post
-title: KVM+Terraform
+title: "KVM+Terraform"
 category: "仮想化"
 ---
 
-## 何ができるか？
+## できること
 
 - Linux VMのインストール、ブート
 
-## 想定環境、想定シナリオ
+## 想定環境
 
 AlmaLinuxをホストとし、仮想マシンゲストとしてAlmaLinuxをブートする。
 Terraformを使用して、Linuxを動作させる環境を作る。
 
-世間で言われている`"クラウド"`は使用せず、ローカルPC上で動作させたLinuxの中で動作させる。そのため、Terraformのプロバイダーが、`libvirt`となる。
+クラウドは使用せず、ローカルPC上のLinux環境で動作させる。そのため、Terraformのプロバイダーは`libvirt`を使用する。
 
 libvirt、Terraformをインストールする。Terraformを実行することで、AlmaLinuxディストリビューションのイメージをダウンロードし、そのイメージからAlmaLinuxをブートする。ブートするLinuxの初期設定は、Cloud-initにて行う。
 
@@ -86,11 +86,11 @@ done
 cd - && rm -rf test_tf
 ```
 
-## コンフィグファイルの作成
+## 設定ファイルの作成
 
 実行環境がインストールされたので、実際に、Terraformを動かす。本例は、[terraform-libvirt-ubuntu-examples](https://github.com/fabianlee/terraform-libvirt-ubuntu-examples)を参考に作成している。
 
-#`Makefile`の作成
+### Makefileの作成
 
 ```sh
 cat <<'MAK' > Makefile
@@ -330,7 +330,7 @@ libvirtd (libvirt) 10.0.0
 [root@y ~]# 
 ```
 
-## Reference
+## 参考
 
 - [Install \| Terraform \| HashiCorp Developer](https://developer.hashicorp.com/terraform/install)
 - [GitHub - dmacvicar/terraform-provider-libvirt: Terraform provider to provision infrastructure with Linux's KVM using libvirt · GitHub](https://github.com/dmacvicar/terraform-provider-libvirt)

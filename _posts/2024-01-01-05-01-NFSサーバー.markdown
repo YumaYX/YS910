@@ -1,10 +1,10 @@
 ---
 layout: post
-title: NFSサーバー
+title: "NFSサーバー"
 category: "各種サーバー"
 ---
 
-NFSサーバーを構築する。ネットワークを通して、ファイル共有をする。
+NFSサーバーを構築する。ネットワーク経由でファイル共有を行う。
 
 - 192.168.100.0/24のネットワークからの接続を許可する
   - すべての接続を許可する場合はアスタリスク
@@ -25,7 +25,7 @@ firewall-cmd --add-service=nfs --permanent
 firewall-cmd --reload
 ```
 
-### NFSマウント
+## クライアントからのマウント
 
 ```sh
 mount -t nfs <NFSサーバーIPアドレス>:/nfs /media

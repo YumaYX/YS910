@@ -6,24 +6,24 @@ category: "コンテナ"
 
 コンテナの操作コマンドと使用例を紹介する。
 
-## Install Podman
+## Podmanのインストール
 
 ```sh
 dnf -y update
 dnf -y install podman podman-docker
 ```
 
-### Hello World
+## 動作確認
 
 ```sh
 podman run hello-world
 ```
 
-## 操作
+## 操作例
 
 ### Container
 
-#### Run
+### コンテナーの起動
 
 ```sh
 podman volume create myvolume
@@ -48,7 +48,7 @@ podman stop <CONTAINER ID| NAME>
 podman rm <CONTAINER ID | NAME>
 ```
 
-#### Export & Import
+### コンテナーのエクスポート/インポート
 
 ```sh
 # export
@@ -59,7 +59,7 @@ podman export <CONTAINER ID> > <OUTPUT NAME>.tar
 cat <OUTPUT NAME>.tar | podman import - myalma:latest
 ```
 
-### Image
+### イメージ操作
 
 ```sh
 # list
@@ -70,7 +70,7 @@ podman rmi <IMAGE ID>
 podman rmi -a
 ```
 
-### Volume
+### ボリューム操作
 
 ```sh
 # create
@@ -91,7 +91,7 @@ podman volume prune # unused
 podman volume rm --all
 ```
 
-### Pod
+### Pod操作
 
 ```sh
 # stop
@@ -100,7 +100,7 @@ podman pod stop <POD NAME>
 podman pod rm <POD NAME>
 ```
 
-### Network
+### ネットワーク操作
 
 ```sh
 # status
@@ -112,7 +112,7 @@ podman network create --subnet=192.168.1.0/24 my_network_b
 podman network rm my_network_a my_network_b
 ```
 
-### All Delete
+### 一括削除
 
 ```sh
 podman system prune
@@ -121,7 +121,7 @@ podman system reset
 
 ---
 
-## Containers in Pod
+## Pod内でのコンテナー実行例
 
 ```sh
 # POD
@@ -159,13 +159,13 @@ podman run \
  docker.io/library/wordpress:latest
 ```
 
-###### Reference
+## 参考
 
 [Podmanで独自コンテナイメージとボリュームを使うpodの作成 - 作業ログ源泉垂れ流し](https://non-filtered-worklog.hateblo.jp/entry/2021/06/15/230119)
 
 ---
 
-## Environments
+## 動作環境
 
 ```
 [root@localhost ~]# cat /etc/redhat-release 

@@ -4,14 +4,14 @@ title: "systemd timerによる定期実行"
 category: "systemd"
 ---
 
-定期実行について取り扱う。参考文献のほぼ引用の内容となっている。
+systemd timer を使った定期実行を扱う。
 
-### Reference
+## 参考
 
 - [知っておくとちょっと便利！systemd.timer によるタスク管理2 \| SIOS Tech Lab](https://tech-lab.sios.jp/archives/48489)
 - [なぜcronからsystemd timerへ移行しているのか？歴史と設計思想から理解する](https://zenn.dev/hcompany/articles/20260119_systemd_timer)
 
-## Cronとの違い
+## cronとの違い
 
 - cron: 時間に従って、実行
 - systemd timer: 状態管理しながら、実行
@@ -35,7 +35,7 @@ ExecStart=bash /tmp/test.sh
 EOF
 ```
 
-`ExecStart`の書き方について、実行するシェル名を直接書いてもいいが、SELinuxが作動し、Permission deniedで実行できなかった(timerに限らず、systemdファイルの記載時によく起こりうる）。避ける方法としては、ファイルのSELinux Contextsを修正する、または`bash "shell name"`のように、bashを実行させるよう見せかける必要がある。今回の検証では、後者を採用している。まさか、SELinuxを動作させない管理者なんて居ない。まさかね。
+`ExecStart` には実行するシェルを直接指定できるが、SELinux により Permission denied となる場合がある（systemd ユニット全般で起こりうる）。回避策として、SELinux コンテキストを調整する方法と、`bash /path/to/script.sh` のように `bash` 経由で実行する方法がある。本手順では後者を採用する。
 
 ### TIMER file
 
@@ -116,7 +116,3 @@ rm \
   /etc/systemd/system/test.timer \
   /tmp/test.sh
 ```
-
-## 参考文献
-
-上部に記載

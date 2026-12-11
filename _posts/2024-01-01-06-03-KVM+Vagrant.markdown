@@ -1,6 +1,6 @@
 ---
 layout: post
-title: KVM+Vagrant
+title: "KVM+Vagrant"
 category: "仮想化"
 ---
 
@@ -8,7 +8,7 @@ KVMをVagrantを使って、仮想マシンをブートする。
 
 `virsh`コマンドを使って、仮想マシンを作成、操作する方法もあるが、ここでは、vagrantを使って、仮想マシンを操作する。
 
-## Install KVM, QEMU, libvirt, Vagrant
+## インストール
 
 as root
 
@@ -27,13 +27,13 @@ usermod -aG libvirt ${user}
 su - ${user}
 ```
 
-## Install plugin for libvirt
+## libvirt プラグインのインストール
 
 ```sh
 vagrant plugin install vagrant-libvirt
 ```
 
-#### Boot Virtual Machine
+## 仮想マシンの起動
 
 [AlmaLinux 9 Box](https://app.vagrantup.com/almalinux/boxes/9)
 
@@ -54,7 +54,7 @@ VEOF
 cd vmmachine && vagrant up
 ```
 
-##### Clean Virtual Machine
+## 仮想マシンの削除
 
 ```sh
 vagrant destroy -f

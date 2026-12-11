@@ -1,15 +1,15 @@
 ---
 layout: post
-title: ネットワーク設定
+title: "ネットワーク設定"
 category: "ネットワーク設定"
 ---
 
 ネットワーク設定をして、マシンをネットワークに参加させる。
 
-- `enp0s`は、ネットワークインタフェース
+- `enp0s`は、ネットワークインターフェース
   - 環境によって異なる
 
-## Static
+## 固定IPアドレス設定
 
 ```sh
 nmcli networking on
@@ -27,7 +27,7 @@ nmcli c mod $c connection.autoconnect yes
 nmcli c up $c
 ```
 
-## Dynamic
+## DHCP設定
 
 ```sh
 nmcli networking on
@@ -42,9 +42,8 @@ nmcli c mod $c connection.autoconnect yes
 nmcli c up $c
 ```
 
-## Hostname
+## ホスト名設定
 
 ```sh
 hostnamectl set-hostname --static <hostname>
 ```
-

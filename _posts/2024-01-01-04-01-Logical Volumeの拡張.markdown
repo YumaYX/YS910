@@ -1,22 +1,22 @@
 ---
 layout: post
-title: Logical Volumeの拡張
+title: "Logical Volumeの拡張"
 category: "ディスク"
 ---
 
 Logical Volumeを拡張する。
 
-## 何ができるか？
+## できること
 
 - より大きな、多くのファイルの保存
 - Logical Volume(マウントポイント)の領域拡張
 
-### 環境条件
+## 前提条件
 
 - Physical Volume、Volume Group、Logical Volumeが、ひとつのPhysical Deviceに存在すること
 - Physical Deviceに未定義領域が存在すること
 
-## 想定環境パラメータ
+## 想定環境
 
 | items | value |
 | --- | --- |
@@ -25,9 +25,9 @@ Logical Volumeを拡張する。
 | Volume Group | almalinux |
 | Logical Volume | var |
 
-## Logical Volumeの拡張手順
+## 手順
 
-### 環境把握
+### 現状確認
 
 ディスクの状態を確認する。
 
@@ -81,7 +81,7 @@ lvs
 
 [【 lvresize 】コマンド――論理ボリュームのサイズを変更する：Linux基本コマンドTips（350） - ＠IT](https://atmarkit.itmedia.co.jp/ait/articles/1910/31/news025.html)
 
-### 拡張結果
+### 拡張結果の確認
 
 拡張後の状態を確認する。
 
@@ -89,7 +89,7 @@ lvs
 df -h
 ```
 
-#### 書き込みチェック
+### 書き込み確認
 
 ```sh
 cd /var
@@ -98,19 +98,19 @@ for f in $(seq 15); do dd if=/dev/random of=1G.dummy.$f bs=1M count=1000; df -h;
 rm -i 1G.dummy.*
 ```
 
-## Env.
+## 動作環境
 
 ```
 AlmaLinux release 9.4 (Seafoam Ocelot)
 ```
 
-## Reference
+## 参考
 
 [LVMで 論理ボリュームの作成、拡張、縮小、複製 #Linux - Qiita](https://qiita.com/TsutomuNakamura/items/93c6333c8dd32aeb197a)
 
 ---
 
-## 付録
+## 補足
 
 | items | example |
 | --- | --- |

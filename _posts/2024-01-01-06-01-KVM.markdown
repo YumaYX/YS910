@@ -1,12 +1,12 @@
 ---
 layout: post
-title: KVM
+title: "KVM"
 category: "仮想化"
 ---
 
-KVMを使って、仮想マシンをブートする。
+KVM を使って仮想マシンを起動する。
 
-## KVM, QEMU, libvirtのインストール
+## インストール
 
 as root
 
@@ -66,13 +66,13 @@ virsh destroy guest1-rhel9
 virsh undefine guest1-rhel9 --remove-all-storage
 ```
 
-## 仮想マシンの電源オン
+## 仮想マシンの起動
 
 ```sh
 virsh start guest1-rhel9
 ```
 
-##### Reference
+## 参考
 
 - [20.9. 仮想マシンの削除 \| 仮想化の導入および管理ガイド \| Red Hat Enterprise Linux \| 7 \| Red Hat Documentation](https://docs.redhat.com/ja/documentation/red_hat_enterprise_linux/7/html/virtualization_deployment_and_administration_guide/sect-virsh-delete)
 - [VirshコマンドによるKVMゲストOSの管理 #Linux - Qiita](https://qiita.com/TsutomuNakamura/items/22d9d2629a8eb9360865)

@@ -1,10 +1,10 @@
 ---
 layout: post
-title: SUDO設定
+title: "SUDO設定"
 category: "ユーザー管理"
 ---
 
-sudoコマンドを使えるようにする。
+`sudo` コマンドを使えるようにする。
 
 ## sudoers
 
@@ -25,7 +25,7 @@ echo "${user} ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/${user}
 
 #### 特定コマンドのみパスワードなし
 
-ユーザーuserにdnfアップデートのみパスワードなしでsudo許可する例
+ユーザー `user` に `dnf` 更新のみをパスワードなしで許可する例
 
 ```
 user ALL=(ALL) NOPASSWD: /usr/bin/dnf update, /usr/bin/dnf update -y, /usr/bin/dnf -y update

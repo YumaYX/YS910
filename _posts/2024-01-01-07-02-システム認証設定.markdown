@@ -1,17 +1,16 @@
 ---
 layout: post
-title: システム認証設定
+title: "システム認証設定"
 category: "セキュリティ"
 ---
 
 システム認証まわりを設定する。
 
-## 何ができるか
+## できること
 
 - 名前解決の優先順位指定
 - ログインロック制限
 - パスワード制限
-
 
 
 ## 方針
@@ -21,9 +20,7 @@ sssd設定をベースに、新規にプロファイルを作成し、設定を�
 （sssdの設定を変更してもよいが、特定の設定が上書きされてどうのこうの、ごにょごにょ。。\*2）
 
 
-
-
-## 設定コマンド
+## 設定手順
 
 ```sh
 # 利用可能なプロファイル一覧を表示
@@ -57,7 +54,7 @@ authselect current
 authselect apply-changes
 ```
 
-### 適用内容確認
+### 適用内容の確認
 
 ```sh
 authselect test custom/"${profile_name}"
@@ -67,7 +64,7 @@ authselect test custom/"${profile_name}"
 
 ## nsswitch.confの修正
 
-### 以下の項目を修正する場合
+### 対象項目を修正する場合
 
 - passwd
 - group
@@ -81,7 +78,7 @@ vi "/etc/authselect/custom/${profile_name}/nsswitch.conf"
 
 で修正を行う。
 
-### それ以外の項目を修正する場合
+### その他の項目を修正する場合
 
 `/etc/authselect/`下の`nsswitch.conf`を修正する。
 
@@ -94,11 +91,11 @@ vi "/etc/authselect/custom/${profile_name}/nsswitch.conf"
 1. 新規プロファイルを適用（`authselect apply-changes`）
 1. `/etc/nsswitch.conf`を確認すると、新規プロファイルに記載したもの**`B`**が設定されている。
 
-#### つまり？
+#### 補足
 
 独自の新規プロファイルを作成すれば、全て新規のプロファイルを修正すればいい（のではないか。設定が適用・上書きされている以上、これ以上議論が困難）。
 
-### 注釈
+### 注記
 
 #### \*1 authselect selectの出力
 
@@ -120,12 +117,10 @@ The following nsswitch maps are overwritten by the profile:
 そのため、初めから、新規プロファイルを作成する方針にする。意味がわからないなら、とにかく新規のプロファイルを作って、新規のプロファイルを修正すればいい。
 
 
-
 ---
 
 
-
-## /etc/pam.d下の設定ファイルについて
+## /etc/pam.d 配下の設定ファイル
 
 authselectに関係するため、認証、パスワード制限関連設定も続けて記載する。
 
@@ -148,7 +143,7 @@ system-auth
 
 ## 認証制限
 
-### ログインミスによるロック、アンロック
+### ログイン失敗時のロックと解除
 
 faillockの機能を有効化して、`/etc/security/faillock.conf`のパスワードミスのログインロックを実現する。
 
@@ -183,7 +178,7 @@ echo 'deny = 2' >> /etc/security/faillock.conf
 
 ちなみに、プロファイルを適用(`authselect apply-changes`)しても、`authselect enable-feature with-faillock`で追記された/etc/pam.dのfaillockの記述は、削除されない。つまり、プロファイルよりも`authselect enable-feature`コマンド（、または/etc/pam.dの内容）が優先されている。
 
-#### 検証コマンド
+#### 検証
 
 ```sh
 userdel user ; useradd user ; passwd user
@@ -197,7 +192,7 @@ su - user # incorrect
 su - user # correct password -> failure(locked)
 ```
 
-#### ログイン失敗状況確認、リセットコマンド
+#### 失敗状況の確認とリセット
 
 ```sh
 # 失敗状況確認
@@ -219,7 +214,7 @@ echo 'minlen = 6' >> /etc/security/pwquality.conf
 
 ６未満を指定しても６になる。最低が６になっている。
 
-#### 検証コマンド
+#### 検証
 
 ```sh
 userdel user ; useradd user ; passwd user # 6文字以下を打つ
@@ -250,7 +245,7 @@ echo 'ocredit = -1' >> /etc/security/pwquality.conf
 - １文字含めるのを必須にする場合は、`-1`、２文字に必須にするには、`-2`、..
 - rootの`passwd`は警告が出るだけ。rootにも反映させるか設定はある。
 
-#### 検証コマンド
+#### 検証
 
 ```sh
 userdel user ; useradd user ; passwd user # 例えば数字なしのパスワードを設定試行
@@ -314,7 +309,7 @@ authselect current
 authselect apply-changes
 ```
 
-#### 検証コマンド
+#### 検証
 
 ```sh
 userdel user ; useradd user ; passwd user
@@ -330,7 +325,7 @@ vi /etc/security/opasswd # エントリーを消すか、
 cat /dev/null > /etc/security/opasswd
 ```
 
-## Reference
+## 参考
 
 - [第2章 authselect を使用したユーザー認証の設定 \| RHEL での認証と認可の設定 \| Red Hat Enterprise Linux \| 8 \| Red Hat Documentation](https://docs.redhat.com/ja/documentation/red_hat_enterprise_linux/8/html/configuring_authentication_and_authorization_in_rhel/configuring-user-authentication-using-authselect_configuring-authentication-and-authorization-in-rhel)
 - [CentOS 8 : PAM インストールと設定 : Server World](https://www.server-world.info/query?os=CentOS_8&p=pam)

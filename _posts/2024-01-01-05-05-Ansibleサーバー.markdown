@@ -1,12 +1,12 @@
 ---
 layout: post
-title: Ansibleサーバー
+title: "Ansibleサーバー"
 category: "各種サーバー"
 ---
 
 Ansibleサーバーを構築する。
 
-## Build an Ansible Server
+## 構築手順
 
 ```sh
 # as root
@@ -38,11 +38,11 @@ dnf -y install epel-release
 dnf -y install ansible
 ```
 
-## More Details
+## 補足
 
 ホスト、コンフィグの書き方、ロールの作り方、実行方法は、以下のリンクから確認できる。
 
-## Environments
+## 動作環境
 
 ```
 [root@y ~]# cat /etc/redhat-release

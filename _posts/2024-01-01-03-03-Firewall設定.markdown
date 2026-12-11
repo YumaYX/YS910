@@ -1,10 +1,10 @@
 ---
 layout: post
-title: Firewall設定
+title: "Firewall設定"
 category: "パッケージレポジトリ"
 ---
 
-firewalldを使って、ファイアウォールを設定する。
+`firewalld` を使ってファイアウォールを設定する。
 
 ## Firewalld
 

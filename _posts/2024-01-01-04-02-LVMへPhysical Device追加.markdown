@@ -1,20 +1,20 @@
 ---
 layout: post
-title: LVMへPhysical Device追加
+title: "LVMへPhysical Device追加"
 category: "ディスク"
 ---
 
 Logical Volume(マウントポイント)の領域を新規に追加したディスクを使って拡張する。
 
-## 何ができるか？
+## できること
 
 - より大きな、多くのファイルの保存
 - Logical Volume(マウントポイント)の領域拡張
 - Volume Groupを新規追加ディスクへ拡張、共用
 
-## 拡張手順
+## 手順
 
-### Disk追加
+### ディスクの追加
 
 物理的なディスク(sdb)を追加（接続）する。
 
@@ -36,7 +36,7 @@ df -h
 
 パーティションを切った場合の検証は実施していない。
 
-## 書き込みチェック
+## 確認
 
 ```sh
 cd /var
@@ -47,12 +47,12 @@ rm -i 1G.dummy.*
 
 rebootしても、拡張されている状態である(/etc/fstab -> /dev/mapper/vg-lv -> sda + sdb)。
 
-## env.
+## 動作環境
 
 ```
 AlmaLinux release 9.4 (Seafoam Ocelot)
 ```
 
-## Reference
+## 参考
 
 [新しいHDDを追加して既存LVM領域を拡張する手順メモ #Linux - Qiita](https://qiita.com/tomozo6/items/cdfb3ebc4be8bd19a2c9)

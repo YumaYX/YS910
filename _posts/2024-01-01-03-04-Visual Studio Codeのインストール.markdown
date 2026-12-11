@@ -6,7 +6,7 @@ category: "パッケージレポジトリ"
 
 Visual Studio Codeのインストールをインストールする。
 
-## Visual Studio Codeのインストール
+## インストール手順
 
 ### インストール
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: パッケージレポジトリ設定
+title: "パッケージレポジトリ設定"
 category: "パッケージレポジトリ"
 ---
 
@@ -80,6 +80,6 @@ curl -O https://ftp.riken.jp/Linux/almalinux/9.4/isos/x86_64/AlmaLinux-9.4-x86_6
 rm -i /etc/yum.repos.d/dvd.repo
 ```
 
-##### Link
+## 参考
 
 [Index of /Linux/almalinux](https://ftp.riken.jp/Linux/almalinux/)
