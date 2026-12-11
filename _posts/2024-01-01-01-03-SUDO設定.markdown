@@ -25,8 +25,8 @@ echo "${user} ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/${user}
 
 #### 特定コマンドのみパスワードなし
 
-dnfアップデートのみ許可する場合
+ユーザーuserにdnfアップデートのみパスワードなしでsudo許可する例
 
-```sh
+```
 user ALL=(ALL) NOPASSWD: /usr/bin/dnf update, /usr/bin/dnf update -y, /usr/bin/dnf -y update
 ```
