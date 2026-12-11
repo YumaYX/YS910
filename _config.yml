@@ -24,8 +24,7 @@ plugins:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - makefile
-  - mkpost
+  - Makefile
   - .jekyll-cache/
 #   - .sass-cache/
 #   - gemfiles/
