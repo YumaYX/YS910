@@ -22,3 +22,11 @@ echo "${user} ALL=(ALL) ALL" > /etc/sudoers.d/${user}
 ```sh
 echo "${user} ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/${user}
 ```
+
+#### 特定コマンドのみパスワードなし
+
+dnfアップデートのみ許可する場合
+
+```sh
+user ALL=(ALL) NOPASSWD: /usr/bin/dnf update, /usr/bin/dnf update -y, /usr/bin/dnf -y update
+```
