@@ -33,6 +33,12 @@ firewall-cmd --permanent --zone=public --add-service=http
 firewall-cmd --permanent --zone=public --add-port=80/tcp
 ```
 
+### サービス詳細確認
+
+```sh
+firewall-cmd --info-service=ssh
+```
+
 ### ポート閉塞
 
 ```sh
