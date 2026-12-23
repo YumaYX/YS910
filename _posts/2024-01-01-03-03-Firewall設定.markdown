@@ -27,16 +27,16 @@ firewall-cmd --list-all
 firewall-cmd --permanent --zone=public --add-service=http
 ```
 
-### ポート番号: 80 開放
-
-```sh
-firewall-cmd --permanent --zone=public --add-port=80/tcp
-```
-
-### サービス詳細確認
+#### サービス詳細確認
 
 ```sh
 firewall-cmd --info-service=ssh
+```
+
+#### ポート番号: 80 開放
+
+```sh
+firewall-cmd --permanent --zone=public --add-port=80/tcp
 ```
 
 ### ポート閉塞
@@ -44,6 +44,9 @@ firewall-cmd --info-service=ssh
 ```sh
 firewall-cmd --permanent --zone=public --remove-service=http
 ```
+
+#### ポート番号: 80 閉塞
+
 ```sh
 firewall-cmd --permanent --zone=public --remove-port=80/tcp
 ```
