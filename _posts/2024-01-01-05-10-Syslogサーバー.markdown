@@ -6,7 +6,7 @@ category: "各種サーバー"
 
 (R)Syslogをサーバーを設定する。
 
-Clientで発生させたログを
+Clientで発生させたログをServerに記録する。
 
 - Server - 172.17.64.`101`
 - Client - 172.17.64.`100`
@@ -32,16 +32,6 @@ if ( $fromhost-ip == "172.17.64.100" ) then {
 }
 RSYSLOGEOF
 
-cat <<'RSYSLOGEOF2' >> /etc/rsyslog.conf
-template(name="mykeyword2" type="string"
-    string="/var/log/remote/%fromhost-ip%/%$year%-%$month%-%$day%.log"
-    )
-if ( $fromhost-ip == "172.17.64.99" ) then {
-   *.* action(type="omfile" DynaFile="mykeyword2")
-   stop
-}
-RSYSLOGEOF2
-
 systemctl restart rsyslog.service
 ```
 
@@ -55,10 +45,15 @@ systemctl restart rsyslog
 
 ### ロギング
 
+```sh
+logger "Test rsyslog message"
+```
+
 #### UDP（ポート514）
 
 ```sh
-logger -n 172.17.64.101 -P 514 -d "Test rsyslog message```
+logger -n 172.17.64.101 -P 514 -d "Test rsyslog message"
+```
 
 #### TCP（ポート51
 
