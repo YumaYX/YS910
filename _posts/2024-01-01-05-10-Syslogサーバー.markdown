@@ -4,7 +4,9 @@ title: "Syslogサーバー"
 category: "各種サーバー"
 ---
 
-(R)Syslogをサーバーを設定するする。
+(R)Syslogをサーバーを設定する。
+
+Clientで発生させたログを
 
 - Server - 172.17.64.`101`
 - Client - 172.17.64.`100`
@@ -49,4 +51,23 @@ systemctl restart rsyslog.service
 ```sh
 grep "172.17.64.101" /etc/rsyslog.conf || echo 'action(type="omfwd" Target="172.17.64.101" Port="514" Protocol="udp")' >> /etc/rsyslog.conf
 systemctl restart rsyslog
+```
+
+### ロギング
+
+#### UDP（ポート514）
+
+```sh
+logger -n 172.17.64.101 -P 514 -d "Test rsyslog message```
+
+#### TCP（ポート51
+
+```sh
+logger -n 172.17.64.101 -P 514 -T "Test rsyslog message"
+```
+
+#### Facility・Severityを指定してUDP送信
+
+```sh
+logger -n 172.17.64.101 -P 514 -d -p local0.info "RSYSLOG TEST $(date)"
 ```
