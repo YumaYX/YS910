@@ -40,7 +40,7 @@ sed -i 's/^#module(load="imtcp")/module(load="imtcp")/g' /etc/rsyslog.conf
 sed -i 's/^#input(type="imtcp" port="514")/input(type="imtcp" port="514")/g' /etc/rsyslog.conf
 ```
 
-## 共通
+### 受信側TCP/UDP共通
 
 ```sh
 cat <<'RSYSLOGEOF' >> /etc/rsyslog.conf
