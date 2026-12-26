@@ -39,6 +39,12 @@ firewall-cmd --info-service=ssh
 firewall-cmd --permanent --zone=public --add-port=80/tcp
 ```
 
+#### ポート開放+送信元制限
+
+```sh
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.17.64.0/24" port port="80" protocol="tcp" accept'
+```
+
 ### ポート閉塞
 
 ```sh
@@ -49,6 +55,12 @@ firewall-cmd --permanent --zone=public --remove-service=http
 
 ```sh
 firewall-cmd --permanent --zone=public --remove-port=80/tcp
+```
+
+#### 閉塞
+
+```sh
+firewall-cmd --permanent --zone=public --remove-rich-rule='rule family="ipv4" source address="172.17.64.0/24" port port="80" protocol="tcp" accept'
 ```
 
 ### Reload
