@@ -59,14 +59,20 @@ firewall-cmd --reload
 
 ## Client - 172.17.64.100
 
+### UDP送信の場合
+
 ```sh
 grep "172.17.64.101" /etc/rsyslog.conf || echo 'action(type="omfwd" Target="172.17.64.101" Port="514" Protocol="udp")' >> /etc/rsyslog.conf
 systemctl restart rsyslog
 ```
 
+### TCP送信の場合
+
+上のUDP設定を入れると、サーバー側に送信された(loggerはデフォルトでTCPのため謎)。
+
 ### ロギング
 
-`logger`を打つことなく、syslogを飛ばすことができる。
+`/etc/rsyslog.conf`に設定を入れているので、`logger`を打つことなく、syslogを飛ばすことができる。
 
 ```sh
 logger "Test rsyslog message"
