@@ -16,12 +16,33 @@ Clientで発生させたログをServerに記録する。
 ```sh
 dnf -y install firewalld
 systemctl enable --now firewalld
+```
+
+### UDP受信の場合
+
+`imudp`モジュールを読み込み、UDP514ポートで受信できるようにする。
+
+```sh
 firewall-cmd --permanent --zone=public --add-port=514/udp
-firewall-cmd --reload
 
 sed -i 's/^#module(load="imudp")/module(load="imudp")/g' /etc/rsyslog.conf
 sed -i 's/^#input(type="imudp" port="514")/input(type="imudp" port="514")/g' /etc/rsyslog.conf
+```
+### TCP受信の場合
 
+`imtcp`モジュールを読み込み、TCP514ポートで受信できるようにする。
+
+
+```sh
+firewall-cmd --permanent --zone=public --add-port=514/tcp
+
+sed -i 's/^#module(load="imtcp")/module(load="imtcp")/g' /etc/rsyslog.conf
+sed -i 's/^#input(type="imtcp" port="514")/input(type="imtcp" port="514")/g' /etc/rsyslog.conf
+```
+
+## 共通
+
+```sh
 cat <<'RSYSLOGEOF' >> /etc/rsyslog.conf
 template(name="mykeyword" type="string"
     string="/var/log/remote/%fromhost-ip%/%$year%-%$month%-%$day%.log"
@@ -33,8 +54,8 @@ if ( $fromhost-ip == "172.17.64.100" ) then {
 RSYSLOGEOF
 
 systemctl restart rsyslog.service
+firewall-cmd --reload
 ```
-
 
 ## Client - 172.17.64.100
 
@@ -44,6 +65,8 @@ systemctl restart rsyslog
 ```
 
 ### ロギング
+
+`logger`を打つことなく、syslogを飛ばすことができる。
 
 ```sh
 logger "Test rsyslog message"
@@ -55,10 +78,10 @@ logger "Test rsyslog message"
 logger -n 172.17.64.101 -P 514 -d "Test rsyslog message"
 ```
 
-#### TCP（ポート51
+#### TCP（ポート514）
 
 ```sh
-logger -n 172.17.64.101 -P 514 -T "Test rsyslog message"
+logger -n 172.17.64.101 -P 514 "Test rsyslog message"
 ```
 
 #### Facility・Severityを指定してUDP送信
