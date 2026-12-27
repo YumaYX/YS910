@@ -1,0 +1,62 @@
+---
+layout: post
+title: "VAIOセットアップ"
+category: "付録"
+---
+
+VAIOへのLinuxインストール・初期設定メモ。
+
+## インストール
+
+### ファイルシステムの割り当て
+
+1. `/home`を消す（マイナスボタン）
+1. `/`を`228`GIBにする。
+
+## Wi-Fi
+
+`nmcli d`でWi-Fiのデバイスが出てこない場合:
+
+```sh
+dnf -y install atheros-firmware
+
+# 続けてドライバーを再読み込み
+modprobe -r ath10k_pci
+modprobe ath10k_pci
+
+nmcli device status | grep -i wifi
+```
+
+## バッテリー残量
+
+`upower -e` でデバイス一覧を取得し、`grep BAT` でバッテリー行を抽出、`upower -i` で詳細（残量など）を表示する。
+
+```sh
+upower -i $(upower -e | grep BAT)
+```
+
+## 日本語設定
+
+```sh
+# 日本語関連のパッケージをインストール
+dnf -y install langpacks-ja glibc-langpack-ja.x86_64
+
+localectl
+
+# システム全体の文字セット
+localectl set-locale LANG=ja_JP.utf8
+echo $LANG
+
+# 日本語キーボード設定
+localectl set-keymap jp106
+localectl
+
+# 入力プログラムをインストール
+dnf -y install ibus-anthy
+```
+
+- システムの設定からキーボードを選んで、日本語Anthyを選択
+- 半角/全角漢字キーで英かな切り替え可能
+- 入力ソースが2つ以上登録されると、上段パネルに入力ソース切り替えアイコンが表示される
+- mozcは試していない
+- 入力ソース`en`を選ぶとキーボードがUS配列になるため、日本語キーボードでは選択しない
