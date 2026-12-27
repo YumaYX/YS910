@@ -10,7 +10,7 @@ layout: default
 {% for post in site.posts reversed %}{% if post.category == category[0] %}1. [{{ index }} {{ post.title }}]({{ site.baseurl }}{{ post.url }})
 {% endif %}{% endfor %}{% endfor %}
 
-## 付録
+## その他
 
 - [コマンド集](https://yumayx.github.io/docs/)
 - [プロジェクトレポジトリ](https://github.com/YumaYX/YS910)
