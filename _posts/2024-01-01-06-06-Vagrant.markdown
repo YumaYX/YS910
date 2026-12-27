@@ -1,0 +1,89 @@
+---
+layout: post
+title: "Vagrant"
+category: "仮想化"
+---
+
+Vagrantの基本的な使い方メモ。
+
+## Vagrantfileテンプレート
+
+```ruby
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "almalinux/9"
+  config.vm.define "machine"
+  config.vm.hostname = "hostname"
+
+  config.vm.provider "libvirt" do |vb|
+    vb.memory = "768"
+    vb.cpus = 2
+  end
+  # config.vm.provider "virtualbox" do |vb|
+  #   vb.memory = "768"
+  #   vb.cpus = 2
+  # end
+
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+end
+```
+
+## ネットワーク設定例
+
+```ruby
+# ブリッジ接続
+config.vm.network "public_network", bridge: "en0: Wi-Fi"
+
+# ホストオンリーネットワーク
+config.vm.network "private_network", ip: "192.168.255.2"
+
+# ポートフォワーディング
+config.vm.network "forwarded_port", guest: 22, host: 1234, id: "ssh"
+```
+
+## 基本コマンド
+
+```sh
+vagrant init
+vagrant up
+vagrant up --provision
+vagrant provision
+vagrant status
+vagrant global-status
+vagrant ssh
+vagrant halt
+vagrant destroy
+vagrant destroy -f
+```
+
+## Box操作
+
+```sh
+vagrant box list
+vagrant box add <box>
+vagrant box remove <box>
+```
+
+## SSH/SCP
+
+```sh
+vagrant ssh-config > vagrant-ssh-config
+scp -F vagrant-ssh-config default:/path/to/src ./dst
+scp -F vagrant-ssh-config ./src default:/path/to/dst
+```
+
+## provision（Ansible例）
+
+```ruby
+config.vm.provision "ansible" do |ansible|
+  ansible.playbook = "site.yml"
+end
+```
+
+## メモ
+
+- `/vagrant`の自動マウントが不要な場合は `config.vm.synced_folder ".", "/vagrant", disabled: true` を指定する。
+- `vagrant-vbguest` はチェック/更新に時間がかかるため、必要な場合のみ導入する。
+
