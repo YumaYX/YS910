@@ -87,7 +87,7 @@ logger -n 172.17.64.101 -P 514 -d "Test rsyslog message"
 #### TCP（ポート514）
 
 ```sh
-logger -n 172.17.64.101 -P 514 "Test rsyslog message"
+logger -n 172.17.64.101 -P 514 -T "Test rsyslog message"
 ```
 
 #### Facility・Severityを指定してUDP送信
