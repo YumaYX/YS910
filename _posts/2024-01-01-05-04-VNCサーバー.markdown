@@ -4,7 +4,7 @@ title: "VNCサーバー"
 category: "各種サーバー"
 ---
 
-**本手順はAlmaLinux9にのみ適用できる**
+**本手順はAlmaLinux9にのみ適用できる。**
 
 
 VNC(Virtual Network Computing)サーバーを構築する。リモートデスクトップ操作が可能になる。
