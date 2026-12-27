@@ -1,0 +1,128 @@
+---
+layout: post
+title: "KVMライブマイグレーション"
+category: "仮想化"
+---
+
+KVM/Libvirt環境にて、仮想マシンのライブマイグレーションを行う。
+
+## できること
+
+- 稼働中の仮想マシンを別ホストへ移行する（ライブマイグレーション）
+- 仮想ディスクを含めて移行する（`--copy-storage-all`）
+- SSH経由（`qemu+ssh`）で移行する
+
+## 環境例
+
+- 物理マシン: AlmaLinux 10.3 (`M1`)
+- 仮想マシン（移行先ホストにもなる）: AlmaLinux 10 (`M2`)
+- 移行対象の仮想マシン: AlmaLinux 9.8 (`V1`)
+- libvirt Disk pool: `default`
+- libvirt Network pool: `vagrant0`
+
+```
+       Physical Machine                   Virtual Machine
+  +----------------------+       +----------------------+
+  |  M1                  |       |  M2                  |
+  |  AlmaLinux 10.3      |       |  AlmaLinux 10        |
+  |                      |       |  +----------------+  |
+  |                      |       |  | V1             |  |
+  |                      |       |  | AlmaLinux 9.8  |  |
+  |                      |       |  +----------------+  |
+  +----------------------+       +----------------------+
+             |<========== Live Migration ==========>|
+             |              M1 <----> M2           |
+```
+
+## 前提
+
+- 移行元/先でlibvirt・KVMが利用できること。
+- SSHで接続できること（検証では`root`を使用。`sshd_config`の`PermitRootLogin`設定に注意）。
+- ディスク転送にTCP `49152-49215` を使用するため、ファイアウォール設定を確認する。
+- 移行元/先で同名のネットワーク/ストレージプールを用意する。
+
+## 事前確認
+
+```sh
+virsh pool-list --all
+virsh net-list --all
+virsh list --all
+```
+
+## ホスト準備例
+
+```sh
+# M1, M2
+echo '172.17.64.1   y  y.localdomain'  >> /etc/hosts
+echo '172.17.64.100 y2 y2.localdomain' >> /etc/hosts
+```
+
+```sh
+# M2（例）
+hostnamectl set-hostname --static y2.localdomain
+dnf -y install qemu-kvm libvirt virt-install libvirt-devel
+systemctl enable --now libvirtd
+virsh pool-define-as default dir --target /var/lib/libvirt/images
+virsh pool-start default
+virsh pool-list --all
+```
+
+KVM基盤の準備は「KVM+Vagrant」、仮想マシン作成は「KVM+Kickstart」も参照する。
+
+## ファイアウォール設定
+
+libvirtゾーンを使用している場合の例:
+
+```sh
+# M1
+firewall-cmd --permanent --zone=libvirt --add-port=49152-49215/tcp
+firewall-cmd --reload
+firewall-cmd --zone=libvirt --list-all
+```
+
+適用先ゾーンは環境に合わせて確認する。
+
+## ライブマイグレーション（M1 -> M2）
+
+M1で動作する`guest1-rhel9`をディスク含めてM2へ移行する。
+
+```sh
+# M1
+virsh migrate --live --persistent --undefinesource --copy-storage-all guest1-rhel9 qemu+ssh://y2.localdomain/system
+```
+
+- `--live`: 稼働中のまま移行する。
+- `--persistent`: 永続定義も移行する。
+- `--undefinesource`: 移行元の定義を削除する。
+- `--copy-storage-all`: 仮想ディスクもコピーする。
+- 接続先の`/system`はlibvirtのsystem接続を示す（`/session`はユーザーセッション）。
+
+移行後の確認:
+
+```sh
+virsh list --all
+```
+
+## ライブマイグレーション（M2 -> M1）
+
+```sh
+# M2
+virsh migrate --live --persistent --undefinesource --copy-storage-all guest1-rhel9 qemu+ssh://y.localdomain/system
+```
+
+## トラブルシュート
+
+マイグレーション失敗時はlibvirt関連サービスの状態を確認する。
+
+```sh
+systemctl status libvirtd
+systemctl status virtqemud
+# 必要に応じて再起動
+systemctl restart libvirtd
+systemctl restart virtqemud
+```
+
+## 注意点
+
+- 移行元/先のネットワークが分離されている場合、VMは移行できても外部からの疎通は別途設計が必要（共有ネットワーク/ブリッジ構成など）。
+- 本手順例は検証用に`root`で操作している。運用では権限分離を検討する。
