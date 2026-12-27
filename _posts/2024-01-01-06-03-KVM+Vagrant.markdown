@@ -54,6 +54,77 @@ VEOF
 cd vmmachine && vagrant up
 ```
 
+## よく使うコマンド
+
+```sh
+vagrant status
+vagrant global-status
+vagrant ssh node1
+vagrant ssh-config
+vagrant halt
+vagrant suspend
+vagrant reload
+vagrant provision
+vagrant destroy -f
+```
+
+## Vagrantfileの設定例
+
+```ruby
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "almalinux/9"
+  config.vm.define "node1"
+  config.vm.hostname = "node1"
+
+  config.vm.provider "libvirt" do |vb|
+    vb.memory = "2048"
+    vb.cpus = 2
+  end
+
+  # config.vm.network "private_network", ip: "192.168.121.10"
+  # config.vm.network "public_network", dev: "br0", mode: "bridge", type: "bridge"
+  # config.vm.network "forwarded_port", guest: 80, host: 8080
+  # config.vm.synced_folder ".", "/vagrant", disabled: true
+end
+```
+
+- `private_network`: ホストオンリーネットワーク/管理用ネットワークに使用
+- `public_network`: ブリッジ接続に使用（`dev`はホスト側のブリッジ/NIC名に合わせる）
+- `forwarded_port`: ポートフォワーディング
+
+## Box操作
+
+```sh
+vagrant box add almalinux/9 --provider libvirt
+vagrant box list
+vagrant box remove almalinux/9
+```
+
+## SSH/SCP
+
+```sh
+vagrant ssh-config > vagrant-ssh-config
+scp -F vagrant-ssh-config node1:/path/to/src ./dst
+scp -F vagrant-ssh-config ./src node1:/path/to/dst
+```
+
+## provision（Ansible例）
+
+```ruby
+config.vm.provision "ansible_local" do |ansible|
+  ansible.playbook = "playbook.yml"
+  ansible.inventory_path = "inventory"
+end
+```
+
+```sh
+vagrant provision
+vagrant up --provision
+```
+
 ## 仮想マシンの削除
 
 ```sh
