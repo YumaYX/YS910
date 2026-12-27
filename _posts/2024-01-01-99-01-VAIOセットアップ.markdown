@@ -17,15 +17,18 @@ VAIOへのLinuxインストール・初期設定メモ。
 
 ## Wi-Fi
 
+OSのインストールをMinimalで行い、あとからGUI(Server with GUI)をインストールしてもWi-Fiのインターフェースが機能しない。インターフェースの機能を有効化するための手順となる。
+
 `nmcli d`でWi-Fiのデバイスが出てこない場合:
 
 ```sh
 dnf -y install atheros-firmware
 
-# 続けてドライバーを再読み込み
+# ドライバーを再読み込み
 modprobe -r ath10k_pci
 modprobe ath10k_pci
 
+# 確認
 nmcli device status | grep -i wifi
 ```
 
@@ -38,6 +41,8 @@ upower -i $(upower -e | grep BAT)
 ```
 
 ## 日本語設定
+
+記事を書くために、日本語の入力が必要となる。
 
 ```sh
 # 日本語関連のパッケージをインストール
@@ -62,7 +67,7 @@ dnf -y install ibus-anthy
 - 入力ソースが2つ以上登録されると、上段パネルに入力ソース切り替えアイコンが表示される
 - mozcは試していない
 - 入力ソース`en`を選ぶとキーボードがUS配列になるため、日本語キーボードでは選択しない
-
+- Superキーとスペースで切り替える。
 
 ## アプリ/拡張
 
