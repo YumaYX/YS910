@@ -68,7 +68,9 @@ systemctl restart rsyslog
 
 ### TCP送信の場合
 
-上のUDP設定を入れると、サーバー側に送信された(loggerはデフォルトでTCPのため謎。検証がうまくできていない、UDPで飛んでいたなどの可能性がある。)。
+```sh
+grep "172.17.64.101" /etc/rsyslog.conf || echo 'action(type="omfwd" Target="172.17.64.101" Port="514" Protocol="tcp")' >> /etc/rsyslog.conf
+```
 
 ### ロギング
 
