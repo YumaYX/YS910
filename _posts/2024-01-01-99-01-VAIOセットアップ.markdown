@@ -60,3 +60,8 @@ dnf -y install ibus-anthy
 - 入力ソースが2つ以上登録されると、上段パネルに入力ソース切り替えアイコンが表示される
 - mozcは試していない
 - 入力ソース`en`を選ぶとキーボードがUS配列になるため、日本語キーボードでは選択しない
+
+
+## アプリ/拡張
+
+- [Dash to Dock](https://extensions.gnome.org/extension/307/dash-to-dock/)
