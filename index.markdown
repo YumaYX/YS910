@@ -14,4 +14,4 @@ layout: default
 
 - [コマンド集](https://yumayx.github.io/docs/)
 - [プロジェクトレポジトリ](https://github.com/YumaYX/YS910)
-- [高可用性冗長構成 - 検証記録(theshow)](https://yumayx.github.io/theshow/)
+- [高可用性構成検証記録(theshow)](https://yumayx.github.io/theshow/)
