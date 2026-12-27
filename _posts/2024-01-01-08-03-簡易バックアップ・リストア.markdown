@@ -1,0 +1,41 @@
+---
+layout: post
+title: "簡易バックアップ・リストア"
+category: "バックアップリストア"
+---
+
+`tar` を使った簡易的なバックアップ・リストア手順。
+
+## 概要
+
+- `J`: xz圧縮
+- `v`: 詳細表示
+- `c`: アーカイブ作成
+- `x`: 展開
+- `f`: 対象ファイル指定
+
+## バックアップ
+
+```sh
+#!/usr/bin/env bash
+
+dest='/samba/share/backup.xz'
+sudo tar Jvcf "${dest}" /work /root/.ssh /home/*/.ssh /var/spool/cron
+```
+
+- `dest` は保存先パスに合わせて変更する。
+- バックアップ対象（`/work` など）も環境に合わせて調整する。
+
+## リストア
+
+```sh
+#!/usr/bin/env bash
+
+exit
+# exit は誤実行防止用。確認後、この行をコメントアウトしてから実行する。
+# sudo tar xJvf ... -C / はアーカイブ内のパスを / 配下へ展開するため注意。
+target='/samba/share/backup.xz'
+ls "${target}" && sudo tar xJvf "${target}" -C /
+```
+
+- 展開前に `tar tf "${target}"` で内容を確認しておくと安全。
