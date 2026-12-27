@@ -46,4 +46,3 @@ podman run --userns=keep-id --rm \
 
 - `-v` mount_src_dir:mount_dst_dir:Z
   - Z,ro: read only
-- 
