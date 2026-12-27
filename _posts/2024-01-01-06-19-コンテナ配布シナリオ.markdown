@@ -6,7 +6,7 @@ category: "コンテナ"
 
 閉域環境でのコンテナ配布シナリオを考える。
 
-## できること
+## 何ができるか
 
 - 実行環境を含む、アプリケーションを配布することができる
 - 環境構築なしで、アプリケーションを実行することができる（受信者）
@@ -68,7 +68,7 @@ mknod -m 666 zero c 1 5
 tar -C ${contdir} -c . | ${ctrt} import - ${imagename}
 cid=$(${ctrt} run -d --privileged ${imagename} /sbin/init)
 
-# dbus.service、systemd-journald.service以外全て落とす
+# dbus.service、systemd-journald.service以外すべて停止する
 cat << 'SYSCOM' | xargs -I@ ${ctrt} exec -it $cid /bin/bash -c @
 systemctl stop systemd-logind.service
 systemctl disable systemd-logind.service
@@ -134,7 +134,7 @@ ${ctrt} stop $cid
 mount -o loop *.iso /media # ISOファイルの場合
 mount /dev/dvd /media # DVDマウントの場合
 
-# マウントのマウントを避けるためコピーする
+# マウントの重複を避けるためコピーする
 cp -pr /media/* /media2
 
 cid=$(${ctrt} run -d -v /media2:/media:Z ${imagename})
@@ -211,6 +211,6 @@ AlmaLinux release 9.3 (Shamrock Pampas Cat)
 [root@localhost ~]# 
 ```
 
-## 参考
+## 参考リンク
 
 [Docker向けのコンテナをゼロから作ってみよう \| さくらのナレッジ](https://knowledge.sakura.ad.jp/2226/)
