@@ -110,3 +110,8 @@ vagrant global-status --prune
 vagrant global-status --prune | awk 'NR>2 && $1 ~ /^[a-f0-9]+$/ {print $1}' | xargs -r -n1 vagrant destroy -f
 ```
 
+### KVM all Undefine
+
+```
+sudo virsh list --all | awk '{print $2}' | xargs -n1  sudo virsh undefine
+```
