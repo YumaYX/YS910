@@ -89,3 +89,24 @@ end
 - `/vagrant`の自動マウントが不要な場合は `config.vm.synced_folder ".", "/vagrant", disabled: true` を指定する。
 - `vagrant-vbguest` はチェック/更新に時間がかかるため、必要な場合のみ導入する。
 
+
+## ALL削除
+
+すべてのVagrant VMを表示
+
+```sh
+vagrant global-status --prune
+```
+
+すべてのVagrant VMを削除
+
+```sh
+vagrant global-status --prune
+```
+
+### 表示されたVMをすべて削除
+
+```sh
+vagrant global-status --prune | awk 'NR>2 && $1 ~ /^[a-f0-9]+$/ {print $1}' | xargs -r -n1 vagrant destroy -f
+```
+
