@@ -11,6 +11,9 @@ KVM を使って仮想マシンを起動する。
 as root
 
 ```sh
+# enable crb for libvirt-devel                                           
+dnf config-manager --set-enabled crb
+
 dnf -y install qemu-kvm libvirt virt-install libvirt-devel
 systemctl enable --now libvirtd
 ```
