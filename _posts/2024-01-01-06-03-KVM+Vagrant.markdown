@@ -13,6 +13,9 @@ KVMをVagrantを使って、仮想マシンをブートする。
 as root
 
 ```sh
+# enable crb for libvirt-devel                                           
+dnf config-manager --set-enabled crb
+
 # kvm
 dnf -y install qemu-kvm libvirt virt-install libvirt-devel
 systemctl enable --now libvirtd
